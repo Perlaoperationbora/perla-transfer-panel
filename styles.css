@@ -1,0 +1,42 @@
+:root{
+  --blue:#1565d8;
+  --light:#f7fbff;
+  --muted:#556;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Roboto,Arial; background:var(--light); color:#123; margin:0; padding:20px;}
+.container{max-width:1100px; margin:0 auto;}
+header{display:flex; align-items:center; gap:16px; margin-bottom:16px;}
+header h1{color:var(--blue); margin:0}
+.subtitle{margin:0; color:#334; opacity:0.8}
+.card{background:white; padding:16px; border-radius:10px; box-shadow:0 6px 18px rgba(17,24,39,0.06)}
+.hidden{display:none}
+#login-screen{max-width:420px; margin:40px auto; text-align:left}
+#login-screen label{display:block; margin-bottom:8px}
+#login-screen input{width:100%; padding:10px; margin-top:6px; border-radius:6px; border:1px solid #e2e8f0}
+.note{font-size:13px; color:#334; margin-top:8px}
+
+.toolbar{display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:12px}
+.toolbar .filters{display:flex; gap:8px; align-items:center}
+.btn{padding:8px 12px; border-radius:8px; border:1px solid #cbd5e1; background:white; cursor:pointer}
+.btn.primary{background:var(--blue); color:white; border-color:var(--blue)}
+input[type="text"], input[type="date"], input[type="time"], select, #search{padding:8px; border-radius:8px; border:1px solid #e2e8f0}
+
+.table-wrap{overflow:auto; background:white; padding:8px; border-radius:10px}
+table{width:100%; border-collapse:collapse}
+th, td{padding:8px; text-align:left; border-bottom:1px solid #eef2f7; font-size:14px}
+tr.bg-Planned{background: #fff7e6}
+tr.bg-OnRoute{background:#eef2ff}
+tr.bg-Completed{background:#ecfdf5}
+tr.bg-Cancelled{background:#fff1f2}
+
+.modal{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.35); padding:12px}
+.modal-content{width:100%; max-width:900px; max-height:90vh; overflow:auto}
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+label{display:block}
+label input, label textarea{width:100%; padding:8px; margin-top:6px; border-radius:6px; border:1px solid #e6eef6}
+label.full{grid-column:1/-1}
+.actions{display:flex; justify-content:flex-end; gap:8px; margin-top:10px}
+
+.attach-item{display:flex; gap:8px; align-items:center; background:#f8fafc; padding:6px; border-radius:6px; margin-top:6px}
+.footer{margin-top:20px; text-align:center; color:#556}

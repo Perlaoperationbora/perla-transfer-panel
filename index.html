@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Perla Dental Operation - Transfer Panel</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Perla Dental Operation</h1>
+    <p class="subtitle">Transfer Operasyon Takip Paneli</p>
+  </header>
+
+  <main id="app">
+    <div id="login-screen" class="card">
+      <h2>Giriş</h2>
+      <label>Kullanıcı adı<input id="username" type="text" placeholder="Kullanıcı adı"></label>
+      <label>Şifre<input id="password" type="password" placeholder="Şifre"></label>
+      <button id="loginBtn" class="btn primary">Giriş Yap</button>
+      <p class="note">Kullanıcı: <b>perla</b> / Şifre: <b>1234</b></p>
+    </div>
+
+    <div id="panel" class="hidden">
+      <div class="toolbar">
+        <div>
+          <button id="newBtn" class="btn primary">Yeni Transfer</button>
+          <button id="exportBtn" class="btn">CSV Dışa Aktar</button>
+          <label class="btn">CSV İçeri Al<input id="importInput" type="file" accept=".csv" style="display:none"></label>
+        </div>
+        <div class="filters">
+          <input id="search" placeholder="Ara: misafir/araç/rehber" />
+          <select id="statusFilter">
+            <option value="All">Tümü</option>
+            <option value="Planned">Planned</option>
+            <option value="OnRoute">OnRoute</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <input id="dateFilter" type="date" />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="table">
+          <thead>
+            <tr>
+              <th>Operation Time</th>
+              <th>Pick Up Time</th>
+              <th>Transfer Type</th>
+              <th>Flight No</th>
+              <th>Guest Name</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Pax</th>
+              <th>Vehicle Type</th>
+              <th>Guide</th>
+              <th>Notes</th>
+              <th>Files</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content card">
+      <h2 id="modalTitle">Yeni Transfer</h2>
+      <form id="form">
+        <div class="grid">
+          <label>Operation Time<input type="datetime-local" id="operationTime" required></label>
+          <label>Pick Up Time<input type="datetime-local" id="pickUpTime"></label>
+          <label>Transfer Type<input id="transferType" placeholder="Örn: Airport Transfer"></label>
+          <label>Flight No<input id="flightNo"></label>
+          <label>Guest Name<input id="guestName" required></label>
+          <label>From<input id="fromField"></label>
+          <label>To<input id="toField"></label>
+          <label>Pax<input id="pax" type="number" min="1" value="1"></label>
+          <label>Vehicle Type<input id="vehicleType"></label>
+          <label>Guide<input id="guide"></label>
+          <label class="full">Notes<textarea id="notes"></textarea></label>
+          <label class="full">File (PDF / Image)<input id="fileInput" type="file" accept="image/*,application/pdf"></label>
+          <div id="attachments" class="full"></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="cancelBtn" class="btn">Kapat</button>
+          <button type="submit" class="btn primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer><small>Perla Dental Operation • Basit demo - localStorage kullanır. Üretim için sunucu önerilir.</small></footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
